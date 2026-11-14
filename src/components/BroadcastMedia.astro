@@ -13,29 +13,48 @@ const { clips } = Astro.props;
         <span>BROADCAST EXCERPT</span>
         <strong>{clip.title}</strong>
       </div>
-      <video
-        controls
-        playsinline
-        muted
-        preload="none"
-        poster={clip.poster}
-        aria-label={`${clip.title} broadcast excerpt, silent`}
-      >
-        <source src={clip.src} type="video/mp4" />
-        <a href={clip.src}>Watch the {clip.title} clip</a>
-      </video>
+      {'postUrl' in clip ? (
+        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
+          <a href={clip.postUrl}>{clip.author}</a>
+        </blockquote>
+      ) : (
+        <video
+          controls
+          playsinline
+          muted
+          preload="none"
+          poster={clip.poster}
+          aria-label={`${clip.title} broadcast excerpt, silent`}
+        >
+          <source src={clip.src} type="video/mp4" />
+          <a href={clip.src}>Watch the {clip.title} clip</a>
+        </video>
+      )}
       <figcaption>
         <p>{clip.description}</p>
-        <small>Broadcast excerpt · play to watch · silent</small>
+        {'postUrl' in clip ? (
+          <a class="text-link" href={clip.postUrl}>
+            Watch on X ↗
+          </a>
+        ) : (
+          <small>Broadcast excerpt · play to watch · silent</small>
+        )}
       </figcaption>
     </figure>
   ))}
 </div>
+{clips.some((clip) => 'postUrl' in clip) && (
+  <script is:inline async src="https://platform.x.com/widgets.js"></script>
+)}
 <style>
   .broadcast-clips {
     display: grid;
     gap: 20px;
     margin-bottom: 0;
+  }
+  .broadcast-clips :global(.twitter-tweet iframe) {
+    /* Match the embedded document's canvas so its rounded corners stay transparent. */
+    color-scheme: light;
   }
   figure {
     margin: 0;

@@ -8,7 +8,12 @@ export interface WorkProject {
   tags: string[];
   contributionLabel?: string;
   quantumVisual?: 'journey' | 'pipeline' | 'performance' | 'display';
-  media?: { src: string; poster: string; title: string; description: string }[];
+  media?: ({
+    title: string;
+    description: string;
+  } & (
+    { src: string; poster: string } | { postUrl: string; author: string }
+  ))[];
   context?: {
     title: string;
     body: string;
@@ -257,6 +262,13 @@ export const work: WorkSection[] = [
           'Contributed on-field graphics to Amazon’s Thursday Night Football coverage.',
         contributionLabel: 'My contribution',
         media: [
+          {
+            title: 'QB Vision',
+            postUrl: 'https://x.com/NFLonPrime/status/2121062112873115731',
+            author: 'NFL on Prime Video',
+            description:
+              'As the quarterback looks from one receiver to the next, the cone shows where he’s looking. I worked on the graphic that projects that cone onto the field.',
+          },
           {
             src: '/media/smt/nfl-prime-vision.mp4',
             poster: '/media/smt/nfl-prime-vision.webp',
