@@ -38,6 +38,7 @@ html[data-concept="ascii"] :is([data-object="quantum"],[data-open="quantum"]){--
 html[data-concept="ascii"] :is([data-object="michigan"],[data-open="michigan"]){--accent:#ffd36c}
 html[data-concept="ascii"] :is([data-object="notes"],[data-open="notes"]){--accent:#c2a6e6}
 html[data-concept="ascii"] :is([data-object="rust"],[data-open="rust"]){--accent:#8bb6ff}
+html[data-concept="ascii"] :is([data-object="awards"],[data-open="awards"]){--accent:#efc383}
 html[data-concept="ascii"] .wb-object-label{border-color:color-mix(in srgb,var(--accent) 65%,#131820);background:color-mix(in srgb,var(--accent) 15%,#060910);color:color-mix(in srgb,var(--accent) 30%,#fff);align-items:center;text-align:left}
 html[data-concept="ascii"] .wb-label-copy{display:flex;flex-direction:column;gap:5px}
 html[data-concept="ascii"] .wb-label-copy em{font:9px/1.2 Consolas,monospace;color:var(--accent)}

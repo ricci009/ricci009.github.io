@@ -1,0 +1,89 @@
+---
+const nominees = [
+  {
+    production: 'Prime Insights',
+    network: 'Prime Video · Amazon MGM Studios',
+    category: 'Outstanding Digital Innovation: Sports',
+    name: 'Riccardo Salzmann',
+    role: 'Software Engineer',
+    page: 62,
+  },
+  {
+    production: 'Super Bowl LX',
+    network: 'NBC · Peacock',
+    category: 'Outstanding Technical Team: Sports Event',
+    name: 'Ricci Salzmann',
+    role: 'Support Engineer',
+    page: 72,
+  },
+];
+---
+
+<ul class="award-credits" aria-label="2026 Sports Emmy nomination credits">
+  {nominees.map((credit) => (
+    <li>
+      <div>
+        <p class="award-category">{credit.category}</p>
+        <strong class="production">{credit.production}</strong>
+        <p class="network">{credit.network}</p>
+      </div>
+      <div>
+        <p class="credit-name">{credit.name}</p>
+        <p class="credit-role">{credit.role}</p>
+        <a href={`/2026-Sports-Nominees-v2.1.pdf#page=${credit.page}`}>
+          Nominee list, p. {credit.page} (PDF)
+        </a>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .award-credits {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 0;
+    border-bottom: 1px solid #443c31;
+  }
+  .award-credits li {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid #443c31;
+  }
+  .award-credits p {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .award-category,
+  .award-credits a {
+    color: #efc383;
+    font-size: 0.78rem;
+  }
+  .production {
+    display: block;
+    margin: 0.3rem 0;
+    font-size: 1.35rem;
+  }
+  .network,
+  .credit-role {
+    color: #b6b6c0;
+    font-size: 0.85rem;
+  }
+  .credit-name {
+    font-size: 0.95rem;
+  }
+  .award-credits a {
+    display: inline-block;
+    margin-top: 0.65rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 620px) {
+    .award-credits li {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+  }
+</style>

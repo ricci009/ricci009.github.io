@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
+import AwardCredits from '../AwardCredits.astro';
 import { work, deskOrder, type WorkSection } from '../../data/portfolio';
 import { publishedPosts, formatDate } from '../../lib/journal';
 import '../../styles/workbenchPrototype.css';
@@ -25,6 +26,10 @@ const notebook: WorkSection = {
 const sections = deskOrder.map((id) =>
   id === 'notes' ? notebook : work.find((section) => section.id === id)!,
 );
+const awardObject = {
+  id: 'awards', name: 'Awards', category: 'Sports Emmy nominations', accent: '#efc383',
+};
+const deskObjects = [...sections, awardObject];
 ---
 
 <div id="workbench-prototype" data-view="A">
@@ -58,7 +63,7 @@ const sections = deskOrder.map((id) =>
       </div>
       <div
         class="wb-scene"
-        aria-label="Interactive three-dimensional ASCII desk with six experience objects"
+        aria-label="Interactive three-dimensional ASCII desk"
       >
         <canvas
           class="wb-canvas"
@@ -71,7 +76,7 @@ const sections = deskOrder.map((id) =>
           Building the desk<span>_</span>
         </p>
         <div class="wb-object-layer" id="wb-objects">
-          {sections.map((s, i) => (
+          {deskObjects.map((s, i) => (
             <button
               class="wb-object"
               data-object={s.id}
@@ -92,15 +97,15 @@ const sections = deskOrder.map((id) =>
       </div>
       <div class="wb-scene-caption">
         <span> [ THE CODING DESK ] </span>
-        <span>Six stories. Work, experience, and ideas.</span>
+        <span>Select a desk object to explore.</span>
         <span class="wb-discovery" aria-live="polite">
-          0 / {sections.length} explored
+          0 / {deskObjects.length} explored
         </span>
       </div>
     </div>
     <p class="mobile-desk-hint">Drag to look around. Choose a story below.</p>
     <aside class="wb-index" id="wb-index" aria-label="Explore the work">
-      {sections.map((s, i) => (
+      {deskObjects.map((s, i) => (
         <button data-open={s.id}>
           <small>0{i + 1}</small>
           <span>
@@ -112,8 +117,8 @@ const sections = deskOrder.map((id) =>
       ))}
     </aside>
     <div class="desk-reading-link">
-      <span>Six stories to explore.</span>
       <a href="/work/">Browse all work →</a>
+      <a href="/awards/">View awards and nominations →</a>
       <a href="/about/">Meet the person behind the desk →</a>
     </div>
   </main>
@@ -130,6 +135,11 @@ const sections = deskOrder.map((id) =>
         <p class="wb-eyebrow" data-dialog-object></p>
         <h2 id="wb-dialog-title"></h2>
         <div class="wb-panel-container">
+          <article class="wb-panel" data-panel={awardObject.id} data-accent={awardObject.accent} hidden>
+            <h3>47th Annual Sports Emmy Awards</h3>
+            <AwardCredits />
+            <a class="site-button desk-full-story" href="/awards/">Open awards page →</a>
+          </article>
           {sections.map((s) => (
             <article
               class="wb-panel"

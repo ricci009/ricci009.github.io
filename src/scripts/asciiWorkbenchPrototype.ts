@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { AsciiShapeRenderer } from './asciiShapeRenderer';
 import { navigateScene, revealJourney, runMotion } from './deskJourney';
 
-type Key = 'smt' | 'edag' | 'quantum' | 'michigan' | 'notes' | 'rust';
+type Key = 'smt' | 'edag' | 'quantum' | 'michigan' | 'notes' | 'rust' | 'awards';
 const root = document.querySelector<HTMLElement>('#workbench-prototype')!;
 const stage = root.querySelector<HTMLElement>('.wb-scene')!;
 const output = root.querySelector<HTMLCanvasElement>('.wb-canvas')!;
@@ -16,6 +16,7 @@ const names: Record<Key, string> = {
   michigan: 'University of Michigan',
   notes: 'Field notes',
   rust: 'Open source',
+  awards: 'Awards',
 };
 const descriptions: Record<Key, string> = {
   smt: 'FULL-TIME / SPORTS GRAPHICS',
@@ -24,17 +25,17 @@ const descriptions: Record<Key, string> = {
   michigan: 'EDUCATION / THE DIPLOMA',
   notes: 'WRITING & IDEAS / THE NOTEBOOK',
   rust: 'CONTRIBUTIONS / THE CARTRIDGE',
+  awards: '2026 / SPORTS EMMY NOMINATIONS',
 };
 const objectCount = Object.keys(names).length;
-const sceneCaption = 'Six stories. Work, experience, and ideas.';
+const caption = root.querySelector('.wb-scene-caption>span:nth-child(2)')!;
+const sceneCaption = caption.textContent;
 root.querySelector('h1')!.innerHTML =
   'A desk full of <span>possibilities.</span>';
 root.querySelector('.wb-intro .wb-eyebrow')!.textContent =
   'RICCARDO@WORKBENCH:~$ EXPLORE';
 root.querySelector('.wb-scene-caption>span:first-child')!.textContent =
   '[ THE CODING DESK ]';
-root.querySelector('.wb-scene-caption>span:nth-child(2)')!.textContent =
-  sceneCaption;
 root.querySelector('.wb-discovery')!.textContent =
   `0 / ${objectCount} explored`;
 stage.setAttribute(
@@ -139,6 +140,7 @@ function createDesk() {
     michigan: 0xffd36c,
     notes: 0xc2a6e6,
     rust: 0x8bb6ff,
+    awards: 0xefc383,
   };
   type ColoredMaterial = THREE.MeshBasicMaterial | THREE.MeshStandardMaterial;
   const originalMaterials = new Map<
@@ -270,19 +272,19 @@ function createDesk() {
   ground.receiveShadow = true;
   ground.visible = false;
   const desktop = flat(
-    box(scene, 0, 2.35, 0, 11, 0.26, 4.6, 0xb57c52),
+    box(scene, 0, 2.35, 0, 13.4, 0.26, 5.3, 0xb57c52),
     0xb57c52,
   );
-  flat(box(scene, 0, 2.2, 2.26, 11, 0.13, 0.12, 0xdfa46b), 0xdfa46b);
+  flat(box(scene, 0, 2.2, 2.61, 13.4, 0.13, 0.12, 0xdfa46b), 0xdfa46b);
   // Sparse floor marks provide parallax and distance cues without a busy grid.
   for (const z of [-3.5, 3.5, 7])
     flat(box(scene, 0, 0.01, z, 17, 0.015, 0.06, 0x666666), 0x666666);
   for (const x of [-6.5, 6.5])
     flat(box(scene, x, 0.01, 1, 0.06, 0.015, 12, 0x666666), 0x666666);
-  for (const x of [-4.7, 4.7])
-    for (const z of [-1.6, 1.6])
+  for (const x of [-5.9, 5.9])
+    for (const z of [-1.95, 1.95])
       box(scene, x, 1.1, z, 0.22, 2.2, 0.22, 0x68788a);
-  box(scene, 0, 0.45, -1.65, 9.5, 0.12, 0.15, 0x47513e);
+  box(scene, 0, 0.45, -1.95, 11.9, 0.12, 0.15, 0x47513e);
   box(scene, 3.8, 1.9, 0.7, 1.5, 0.55, 2.25, 0x87573c);
   box(scene, 3.8, 1.95, 1.85, 0.45, 0.06, 0.08, 0xaeb291);
   const mat = flat(
@@ -366,7 +368,7 @@ function createDesk() {
   sphere(scene, 2.05, 2.65, 1.35, 0.26, 0.13, 0.4, 0xaab69b);
   box(scene, 2.05, 2.78, 1.25, 0.025, 0.02, 0.16, 0x4c6346);
   // Automotive circuit board, copper traces, connectors, and processor.
-  const edag = group('edag', -3.9, 2.55, 0.15);
+  const edag = group('edag', -5.15, 2.55, 0.3);
   edag.rotation.y = 0.08;
   box(edag, 0, 0, 0, 1.85, 0.09, 1.35, 0x238c64);
   box(edag, 0.1, 0.12, 0, 0.6, 0.18, 0.6, 0x182e31);
@@ -380,9 +382,9 @@ function createDesk() {
   }
   box(edag, -0.72, 0.16, -0.38, 0.28, 0.24, 0.22, 0xaab69b);
   cylinder(edag, 0.62, 0.16, -0.35, 0.1, 0.1, 0.22, 0x9caa84);
-  register('edag', new THREE.Vector3(-5.3, 3.05, 0.15));
+  register('edag', new THREE.Vector3(-6.45, 3.05, 0.3));
   // Architectural model with pitched roofs, paths, and tiny trees.
-  const quantum = group('quantum', 3.35, 2.6, -0.65);
+  const quantum = group('quantum', 3.85, 2.6, -0.8);
   quantum.rotation.y = -0.08;
   box(quantum, 0, 0, 0, 2.1, 0.2, 1.85, 0xaba183);
   box(quantum, 0, 0.12, 0, 2.03, 0.04, 1.78, 0x6b8957);
@@ -408,9 +410,9 @@ function createDesk() {
       0x000000,
     );
   }
-  register('quantum', new THREE.Vector3(3.35, 4.5, -0.65));
+  register('quantum', new THREE.Vector3(3.85, 4.5, -0.8));
   // A framed Michigan diploma, leaning on a small stand behind the board.
-  const michigan = group('michigan', -4.05, 3.55, -1.6);
+  const michigan = group('michigan', -5.25, 3.55, -1.95);
   michigan.rotation.x = -0.08;
   flat(box(michigan, 0, 0, 0, 2.45, 1.95, 0.15, 0xd7af62), 0xd7af62);
   flat(box(michigan, 0, 0, 0.085, 2.2, 1.7, 0.025, 0x14243d), 0x14243d);
@@ -440,7 +442,7 @@ function createDesk() {
   diploma.position.z = 0.105;
   michigan.add(diploma);
   box(michigan, 0, -1.02, -0.12, 1.25, 0.1, 0.65, 0x967344);
-  register('michigan', new THREE.Vector3(-4.05, 4.95, -1.6));
+  register('michigan', new THREE.Vector3(-5.25, 4.95, -1.95));
   // Notebook and pen.
   const notes = group('notes', 3.6, 2.6, 1.55);
   notes.rotation.y = -0.1;
@@ -456,7 +458,7 @@ function createDesk() {
     0x7f9c75,
   );
   register('notes', new THREE.Vector3(3.6, 2.55, 2.38));
-  const rust = group('rust', -4.6, 2.72, 1.75);
+  const rust = group('rust', -5.45, 2.72, 1.98);
   rust.rotation.y = 0.15;
   flat(box(rust, 0, 0, 0, 0.55, 0.42, 0.17, 0x467ee8), 0x467ee8);
   flat(box(rust, 0, 0.02, 0.09, 0.38, 0.24, 0.015, 0xe1edff), 0xe1edff);
@@ -466,12 +468,48 @@ function createDesk() {
       box(rust, -0.15 + i * 0.1, -0.17, 0.09, 0.04, 0.08, 0.02, 0xb7c9ed),
       0xb7c9ed,
     );
-  register('rust', new THREE.Vector3(-4.65, 2.05, 2.5));
+  register('rust', new THREE.Vector3(-5.5, 2.05, 2.85));
+  // The trophy occupies its own space at the right edge of the desk.
+  const trophy = group('awards', 5.55, 2.48, 1.36);
+  trophy.scale.setScalar(1.17);
+  const gold = 0xffda8b;
+  box(trophy, 0, 0.09, 0, 0.76, 0.18, 0.56, 0x303846);
+  box(trophy, 0, 0.09, 0.29, 0.45, 0.09, 0.025, gold);
+  cylinder(trophy, 0, 0.24, 0, 0.12, 0.28, 0.12, gold);
+  cylinder(trophy, 0, 0.39, 0, 0.11, 0.09, 0.2, gold);
+  const bowl = new THREE.Mesh(
+    new THREE.LatheGeometry([
+      new THREE.Vector2(0.09, 0.48),
+      new THREE.Vector2(0.26, 0.62),
+      new THREE.Vector2(0.39, 0.87),
+      new THREE.Vector2(0.42, 1.1),
+      new THREE.Vector2(0.36, 1.1),
+      new THREE.Vector2(0.28, 0.83),
+      new THREE.Vector2(0, 0.60),
+    ], 24),
+    new THREE.MeshStandardMaterial({
+      color: gold,
+      emissive: 0xffc95f,
+      emissiveIntensity: 0.8,
+      roughness: 0.35,
+    }),
+  );
+  trophy.add(bowl);
+  for (const side of [-1, 1]) {
+    const handle = tube(trophy, [
+      new THREE.Vector3(side * 0.37, 1.0, 0),
+      new THREE.Vector3(side * 0.58, 1.02, 0),
+      new THREE.Vector3(side * 0.57, 0.81, 0),
+      new THREE.Vector3(side * 0.28, 0.67, 0),
+    ], 0.075, gold);
+    flat(handle, gold);
+  }
+  register('awards', new THREE.Vector3(6.18, 4.24, 1.36));
   // Airflow tower: one glass side, metal front/rear/top, front intake and top exhaust.
   // Layout reference: Corsair 5000D AIRFLOW; this is an original simplified model.
   // Decorative computer: visible in the scene, without a project hotspot.
   const computer = new THREE.Group();
-  computer.position.set(7.25, 1.85, 0.25);
+  computer.position.set(8.45, 1.85, 0.25);
   scene.add(computer);
   computer.rotation.y = -0.85;
   flat(box(computer, 0, 0, -0.79, 2.25, 3.3, 0.12, 0x182430), 0x182430);
@@ -579,13 +617,13 @@ function createDesk() {
     box(computer, x, -1.77, 0, 0.24, 0.15, 1.4, 0x59616b);
 
   // Desk lamp, coffee, floor plant, and visible cables complete the coding workspace.
-  cylinder(scene, 4.85, 2.55, -1.5, 0.29, 0.34, 0.14, 0xb3b496);
+  cylinder(scene, 5.95, 2.55, -1.7, 0.29, 0.34, 0.14, 0xb3b496);
   tube(
     scene,
     [
-      new THREE.Vector3(4.85, 2.6, -1.5),
-      new THREE.Vector3(4.85, 4.15, -1.5),
-      new THREE.Vector3(4.6, 5.1, -1.5),
+      new THREE.Vector3(5.95, 2.6, -1.7),
+      new THREE.Vector3(5.95, 4.15, -1.7),
+      new THREE.Vector3(5.7, 5.1, -1.7),
     ],
     0.07,
     0xc2c5a3,
@@ -594,11 +632,11 @@ function createDesk() {
     new THREE.ConeGeometry(0.38, 0.5, 24, 1, true),
     material(0xbac5a0),
   );
-  shade.position.set(4.6, 5, -1.5);
+  shade.position.set(5.7, 5, -1.7);
   shade.rotation.z = -0.25;
   scene.add(shade);
   const lamp = new THREE.PointLight(0xddd9a4, 7, 5, 2);
-  lamp.position.set(4.6, 4.7, -1.5);
+  lamp.position.set(5.7, 4.7, -1.7);
   scene.add(lamp);
   const mug = new THREE.Group();
   mug.position.set(-2.55, 2.5, 1.65);
@@ -630,15 +668,15 @@ function createDesk() {
       }),
     );
   }
-  cylinder(scene, -5.75, 0.34, -0.55, 0.4, 0.3, 0.7, 0x8c7854);
+  cylinder(scene, -7, 0.34, -0.55, 0.4, 0.3, 0.7, 0x8c7854);
   for (let i = 0; i < 7; i++) {
     const a = i * 2.4;
-    const x = -5.75 + Math.sin(a) * 0.35,
+    const x = -7 + Math.sin(a) * 0.35,
       z = -0.55 + Math.cos(a) * 0.3;
     const y = 1.2 + (i % 3) * 0.33;
     tube(
       scene,
-      [new THREE.Vector3(-5.75, 0.5, -0.55), new THREE.Vector3(x, y, z)],
+      [new THREE.Vector3(-7, 0.5, -0.55), new THREE.Vector3(x, y, z)],
       0.025,
       0x6b7e4c,
     );
@@ -701,10 +739,9 @@ function createDesk() {
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
     // The compact desk needs a clearer view of the top and side surfaces.
-    // Keep the stored orbit pose and all desktop camera values unchanged.
     const viewTheta = theta + (mobileView.matches ? 0.18 : 0);
     const viewElevation = elevation + (mobileView.matches ? 0.09 : 0);
-    const radius = Math.max(16.1, (mobileView.matches ? 24.5 : (width < 800 ? 25 : 21)) / aspect);
+    const radius = Math.max(16.1, (mobileView.matches ? 25.8 : 27.7) / aspect);
     const horizontal = Math.cos(viewElevation) * radius - distance;
     camera.position.set(
       target.x + Math.sin(viewTheta) * horizontal,
@@ -818,7 +855,7 @@ function createDesk() {
         );
       });
     output.style.cursor = key ? 'pointer' : 'grab';
-    root.querySelector('.wb-scene-caption>span:nth-child(2)')!.textContent = key
+    caption.textContent = key
       ? `${names[key]} / select to explore`
       : sceneCaption;
     requestPaint();
