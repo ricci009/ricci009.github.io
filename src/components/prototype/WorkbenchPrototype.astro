@@ -2,7 +2,13 @@
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import AwardCredits from '../AwardCredits.astro';
-import { work, deskOrder, type WorkSection } from '../../data/portfolio';
+import Highlights from '../Highlights.astro';
+import {
+  work,
+  deskOrder,
+  ordinal,
+  type WorkSection,
+} from '../../data/portfolio';
 import { publishedPosts, formatDate } from '../../lib/journal';
 import '../../styles/workbenchPrototype.css';
 import '../../styles/asciiWorkbenchPrototype.css';
@@ -47,6 +53,9 @@ const deskObjects = [...sections, awardObject];
         I’m Riccardo. I build software for things that move,
         <br class="wb-wide" /> things you watch, and places you can explore.
       </p>
+      <a class="wb-highlights-link" href="#highlights">
+        Short on time? See the highlights <span aria-hidden="true">↓</span>
+      </a>
     </div>
     <div class="wb-scene-wrap">
       <div class="ascii-hud">
@@ -84,7 +93,7 @@ const deskObjects = [...sections, awardObject];
               style={`--object-color:${s.accent}`}
             >
               <span class="wb-object-label">
-                <small>0{i + 1}</small>
+                <small>{ordinal(i)}</small>
                 <span class="wb-label-copy">
                   <span>{s.name}</span>
                   <em>{s.category}</em>
@@ -107,7 +116,7 @@ const deskObjects = [...sections, awardObject];
     <aside class="wb-index" id="wb-index" aria-label="Explore the work">
       {deskObjects.map((s, i) => (
         <button data-open={s.id}>
-          <small>0{i + 1}</small>
+          <small>{ordinal(i)}</small>
           <span>
             {s.name}
             <em>{s.category}</em>
@@ -121,6 +130,7 @@ const deskObjects = [...sections, awardObject];
       <a href="/awards/">View awards and nominations →</a>
       <a href="/about/">Meet the person behind the desk →</a>
     </div>
+    <Highlights />
   </main>
   <SiteFooter />
   <dialog class="wb-dialog" aria-labelledby="wb-dialog-title">

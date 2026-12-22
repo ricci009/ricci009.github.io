@@ -3,7 +3,15 @@ import * as THREE from 'three';
 import { AsciiShapeRenderer } from './asciiShapeRenderer';
 import { navigateScene, revealJourney, runMotion } from './deskJourney';
 
-type Key = 'smt' | 'edag' | 'quantum' | 'michigan' | 'notes' | 'rust' | 'awards';
+type Key =
+  | 'smt'
+  | 'edag'
+  | 'quantum'
+  | 'go'
+  | 'michigan'
+  | 'notes'
+  | 'rust'
+  | 'awards';
 const root = document.querySelector<HTMLElement>('#workbench-prototype')!;
 const stage = root.querySelector<HTMLElement>('.wb-scene')!;
 const output = root.querySelector<HTMLCanvasElement>('.wb-canvas')!;
@@ -13,6 +21,7 @@ const names: Record<Key, string> = {
   smt: 'SMT',
   edag: 'EDAG',
   quantum: 'Quantum',
+  go: 'GO',
   michigan: 'University of Michigan',
   notes: 'Field notes',
   rust: 'Open source',
@@ -22,6 +31,7 @@ const descriptions: Record<Key, string> = {
   smt: 'FULL-TIME / SPORTS GRAPHICS',
   edag: 'INTERNSHIPS & CO-OPS / AUTOMOTIVE & EMBEDDED',
   quantum: 'FREELANCE / INTERACTIVE 3D',
+  go: 'FREELANCE / IN-HOUSE PLATFORMS',
   michigan: 'EDUCATION / THE DIPLOMA',
   notes: 'WRITING & IDEAS / THE NOTEBOOK',
   rust: 'CONTRIBUTIONS / THE CARTRIDGE',
@@ -137,6 +147,7 @@ function createDesk() {
     smt: 0x86d7ee,
     edag: 0x86c8a2,
     quantum: 0xdea28a,
+    go: 0xc6e26a,
     michigan: 0xffd36c,
     notes: 0xc2a6e6,
     rust: 0x8bb6ff,
@@ -505,6 +516,45 @@ function createDesk() {
     flat(handle, gold);
   }
   register('awards', new THREE.Vector3(6.18, 4.24, 1.36));
+  // GO: an iPad-style tablet on a small stand, in the gap between the circuit
+  // board and the monitor. Registered last so its label yields to the others.
+  const go = group('go', -3.3, 2.5, -0.27);
+  go.rotation.y = 0.12;
+  const goStand = 0x2c3027;
+  flat(box(go, 0, 0.03, 0.04, 0.62, 0.06, 0.36, goStand), goStand);
+  flat(box(go, 0, 0.1, 0.17, 0.62, 0.08, 0.05, goStand), goStand);
+  const strut = flat(
+    box(go, 0, 0.33, -0.135, 0.28, 0.57, 0.04, goStand),
+    goStand,
+  );
+  strut.rotation.x = 0.305;
+  const slate = new THREE.Group();
+  slate.position.set(0, 0.47, 0.04);
+  slate.rotation.x = -0.24;
+  go.add(slate);
+  flat(box(slate, 0, 0, 0, 0.96, 0.7, 0.06, 0x16180f), 0x16180f);
+  const tabletCanvas = document.createElement('canvas');
+  tabletCanvas.width = 480;
+  tabletCanvas.height = 336;
+  const tc = tabletCanvas.getContext('2d')!;
+  // GO's palette: warm ivory, lime, and near-black. Large shapes survive ASCII.
+  tc.fillStyle = '#efe9d8';
+  tc.fillRect(0, 0, 480, 336);
+  tc.fillStyle = '#c6e26a';
+  tc.fillRect(0, 0, 480, 74);
+  tc.fillStyle = '#16180f';
+  tc.font = 'bold 168px monospace';
+  tc.textAlign = 'center';
+  tc.fillText('GO', 240, 262);
+  const tabletTexture = new THREE.CanvasTexture(tabletCanvas);
+  tabletTexture.colorSpace = THREE.SRGBColorSpace;
+  const tabletScreen = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.86, 0.6),
+    new THREE.MeshBasicMaterial({ map: tabletTexture }),
+  );
+  tabletScreen.position.z = 0.032;
+  slate.add(tabletScreen);
+  register('go', new THREE.Vector3(-3.3, 3.62, -0.27));
   // Airflow tower: one glass side, metal front/rear/top, front intake and top exhaust.
   // Layout reference: Corsair 5000D AIRFLOW; this is an original simplified model.
   // Decorative computer: visible in the scene, without a project hotspot.
@@ -1042,6 +1092,7 @@ function createDesk() {
     });
     screenTexture.dispose();
     dt.dispose();
+    tabletTexture.dispose();
   });
 }
 try {

@@ -1,0 +1,359 @@
+---
+// A short, shareable showcase. Used below the desk on the homepage and on
+// /highlights/. All facts come from src/data/portfolio.ts.
+import {
+  work,
+  awardEvent,
+  awardNominations,
+  highlightReel,
+} from '../data/portfolio';
+interface Props {
+  /** On /highlights/ the page supplies its own visible introduction. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+const section = (id: string) => {
+  const found = work.find((item) => item.id === id);
+  if (!found) throw new Error(`Highlights: unknown work section "${id}"`);
+  return found;
+};
+const smt = section('smt');
+const smtLines = highlightReel.smt.map((line) => {
+  if (!smt.projects.some((project) => project.id === line.project))
+    throw new Error(`Highlights: unknown SMT project "${line.project}"`);
+  return { ...line, href: `/work/smt/#${line.project}` };
+});
+const freelance = highlightReel.freelance.map((line) => ({
+  ...line,
+  section: section(line.section),
+}));
+const foundation = highlightReel.foundation.map((line) => ({
+  ...line,
+  section: section(line.section),
+}));
+const awardsAccent = '#efc383';
+const freelanceAccent = '#bba3d5';
+---
+
+<section
+  id="highlights"
+  class:list={['showcase', { standalone }]}
+  aria-labelledby="highlights-title"
+>
+  {standalone ? (
+    <h2 id="highlights-title" class="sr-only">
+      Highlights
+    </h2>
+  ) : (
+    <header class="hl-head">
+      <p class="hl-kicker">HIGHLIGHTS / THE SHORT VERSION</p>
+      <h2 id="highlights-title" class="hl-title">
+        The work, in under a minute.
+      </h2>
+      <p class="hl-intro">
+        Recognition, the broadcasts at SMT, and the platforms I build as a
+        freelancer. Every line links to the full story.
+      </p>
+    </header>
+  )}
+  <div class="hl-grid">
+    <article class="hl-card" style={`--hl-accent:${awardsAccent}`}>
+      <p class="hl-label">Recognition / 2026</p>
+      <h3>Two Sports Emmy nomination credits</h3>
+      <p class="hl-sub">{awardEvent}</p>
+      <ul class="hl-list">
+        {awardNominations.map((credit) => (
+          <li>
+            <strong>{credit.production}</strong>
+            <span>{credit.category}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="hl-more" href="/awards/">
+        See the nomination credits →
+      </a>
+    </article>
+    <article class="hl-card" style={`--hl-accent:${smt.accent}`}>
+      <p class="hl-label">
+        {smt.category} / {smt.name} · {smt.dates}
+      </p>
+      <h3>
+        {smt.role}, {smt.organization}
+      </h3>
+      <p class="hl-sub">{smt.heading}</p>
+      <ul class="hl-list">
+        {smtLines.map((line) => (
+          <li>
+            <a href={line.href}>{line.text}</a>
+          </li>
+        ))}
+      </ul>
+      <a class="hl-more" href={`/work/${smt.id}/`}>
+        All SMT project stories →
+      </a>
+    </article>
+    <article class="hl-card" style={`--hl-accent:${freelanceAccent}`}>
+      <p class="hl-label">Freelance / independent work</p>
+      <h3>Platforms built for other companies</h3>
+      <ul class="hl-entries">
+        {freelance.map(({ section: client, text }) => (
+          <li style={`--hl-accent:${client.accent}`}>
+            <h4>{client.organization}</h4>
+            <p class="hl-meta">
+              {client.role} · {client.dates}
+            </p>
+            <p>{text}</p>
+            <a class="hl-more" href={`/work/${client.id}/`}>
+              Explore {client.name} →
+            </a>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </div>
+  <div class="hl-foundation">
+    <p class="hl-label">Foundation</p>
+    <ul>
+      {foundation.map(({ section: item, text }) => (
+        <li>
+          <a href={`/work/${item.id}/`}>{text}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Selectors start with #highlights so they outrank the desk page's
+     id-scoped element rules (e.g. #workbench-prototype h2, a, p). */
+  .showcase {
+    --hl-text: #d6d6dc;
+    --hl-soft: #b8b8c2;
+    --hl-rule: #2a2a31;
+    margin: 72px 1% 0;
+    padding-top: 40px;
+    border-top: 1px solid var(--hl-rule);
+    color: var(--hl-text);
+    font-family: Consolas, 'Courier New', monospace;
+    scroll-margin-top: 16px;
+  }
+  .showcase.standalone {
+    margin: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  #highlights .hl-head {
+    max-width: 760px;
+    margin: 0 0 28px;
+  }
+  #highlights .hl-kicker {
+    margin: 0 0 12px;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    line-height: 1.6;
+    color: #c9c9d1;
+  }
+  #highlights .hl-head .hl-title {
+    margin: 0 0 12px;
+    font:
+      400 clamp(24px, 3vw, 34px) / 1.25 Consolas,
+      'Courier New',
+      monospace;
+    letter-spacing: -1px;
+    color: #ededf1;
+  }
+  #highlights .hl-head .hl-intro {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--hl-soft);
+  }
+  #highlights .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  #highlights .hl-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid color-mix(in srgb, var(--hl-accent) 40%, #26262c);
+    border-top: 3px solid var(--hl-accent);
+    background: color-mix(in srgb, var(--hl-accent) 5%, #050507);
+  }
+  #highlights .hl-label {
+    margin: 0 0 12px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--hl-accent, #c9c9d1);
+  }
+  #highlights .hl-card h3 {
+    margin: 0 0 6px;
+    font:
+      400 19px/1.4 Consolas,
+      'Courier New',
+      monospace;
+    letter-spacing: -0.4px;
+    color: #f0f0f3;
+  }
+  #highlights .hl-card .hl-sub {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--hl-soft);
+  }
+  #highlights .hl-list {
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+  #highlights .hl-list li {
+    padding: 11px 0;
+    border-top: 1px solid var(--hl-rule);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--hl-text);
+  }
+  #highlights .hl-list strong {
+    display: block;
+    font-weight: 400;
+    font-size: 15px;
+    color: #f0f0f3;
+  }
+  #highlights .hl-list span {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: var(--hl-soft);
+  }
+  #highlights .hl-list a {
+    color: var(--hl-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--hl-accent) 55%,
+      transparent
+    );
+    text-underline-offset: 4px;
+  }
+  #highlights .hl-list a:hover {
+    color: #fff;
+    text-decoration-color: var(--hl-accent);
+  }
+  #highlights .hl-more {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--hl-accent);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  #highlights .hl-more:hover {
+    color: #fff;
+  }
+  #highlights .hl-entries {
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+  #highlights .hl-entries > li {
+    padding: 14px 0 6px;
+    border-top: 1px solid var(--hl-rule);
+  }
+  #highlights .hl-entries h4 {
+    margin: 0;
+    font:
+      400 15px/1.4 Consolas,
+      'Courier New',
+      monospace;
+    color: var(--hl-accent);
+  }
+  #highlights .hl-entries p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--hl-text);
+  }
+  #highlights .hl-entries .hl-meta {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    color: #a8a8b2;
+  }
+  #highlights .hl-entries .hl-more {
+    margin-top: 4px;
+  }
+  #highlights .hl-foundation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 22px;
+    margin: 16px 0 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--hl-rule);
+  }
+  #highlights .hl-foundation .hl-label {
+    margin: 0;
+  }
+  #highlights .hl-foundation ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  #highlights .hl-foundation li {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  #highlights .hl-foundation a {
+    color: #c9c9d1;
+    text-decoration: underline;
+    text-decoration-color: #55555e;
+    text-underline-offset: 4px;
+  }
+  #highlights .hl-foundation a:hover {
+    color: #fff;
+    text-decoration-color: currentColor;
+  }
+  #highlights.showcase a:focus-visible {
+    outline: 2px solid var(--hl-accent, #fff);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #highlights a {
+      transition:
+        color 0.15s,
+        text-decoration-color 0.15s;
+    }
+  }
+  @media (max-width: 620px) {
+    .showcase {
+      margin: 56px 2% 0;
+      padding-top: 32px;
+    }
+    .showcase.standalone {
+      margin: 0;
+      padding-top: 0;
+    }
+    #highlights .hl-card {
+      padding: 20px 18px;
+    }
+    #highlights .hl-foundation {
+      flex-direction: column;
+      gap: 8px;
+    }
+    #highlights .hl-foundation ul {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>

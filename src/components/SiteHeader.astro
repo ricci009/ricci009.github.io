@@ -22,6 +22,12 @@ const path = Astro.url.pathname;
       Work
     </a>
     <a
+      href="/highlights/"
+      aria-current={path.startsWith('/highlights') ? 'page' : undefined}
+    >
+      Highlights
+    </a>
+    <a
       href="/about/"
       aria-current={path.startsWith('/about') ? 'page' : undefined}
     >

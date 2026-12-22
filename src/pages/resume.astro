@@ -1,24 +1,68 @@
 ---
 import Layout from '../layouts/PortfolioLayout.astro';
+import BroadcastMedia from '../components/BroadcastMedia.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
 import { profile, work, skills } from '../data/portfolio';
 const experience = ['smt', 'quantum', 'edag'].map((id) =>
   work.find((section) => section.id === id)!,
 );
-const resumeHighlights: Record<string, string[]> = {
+// Each bullet can name the projects whose visuals or broadcast clips illustrate it.
+const resumeHighlights: Record<
+  string,
+  [text: string, ...projects: string[]][]
+> = {
   smt: [
-    'Built a multithreaded C++ application integrating external APIs to render kick trajectories, aired during NBC’s Super Bowl LX broadcast.',
-    'Developed video fingerprints for NBA camera identification, accelerating DCT hashing with CUDA and handling asynchronous buffers and out-of-order frames.',
-    'Delivered automatic player-data/video synchronization across hockey, football, and basketball using Ceres optimization and Hungarian matching.',
-    'Built a NASCAR telemetry analysis tool and analyzed 6M+ records, producing reports that uncovered issues in Vector hardware devices.',
-    'Created a shared C++/OpenGL line-rendering library used by 6+ applications across NBA, NFL, and NHL broadcasts.',
-    'Delivered terrain-following putting rings and distance overlays for Golf Channel’s Masters Tournament broadcast.',
-    'Implemented confidence-scored sketch recognition used for live telestration on NBC Sunday Night Football.',
+    [
+      'Built a multithreaded C++ application integrating external APIs to render kick trajectories, aired during NBC’s Super Bowl LX broadcast.',
+      'kick-trajectories',
+    ],
+    [
+      'Delivered client-requested on-field graphics for Amazon Prime Vision coverage of Thursday Night Football and the NBA, including fourth-down lines, Pocket Health, QB Vision, and camera-facing 3D nameplates.',
+      'broadcast-features',
+      'nba-prime-vision',
+    ],
+    [
+      'Developed video fingerprints for NBA camera identification, accelerating DCT hashing with CUDA and handling asynchronous buffers and out-of-order frames.',
+      'camera-fingerprints',
+    ],
+    [
+      'Delivered automatic player-data/video synchronization across hockey, football, and basketball using Ceres optimization and Hungarian matching.',
+      'player-synchronization',
+    ],
+    [
+      'Built a NASCAR telemetry analysis tool and analyzed 6M+ records, producing reports that uncovered issues in Vector hardware devices.',
+      'nascar-telemetry',
+    ],
+    [
+      'Created a shared C++/OpenGL line-rendering library used by 6+ applications across NBA, NFL, and NHL broadcasts.',
+      'line-library',
+    ],
+    [
+      'Delivered terrain-following putting rings and distance overlays for Golf Channel’s Masters Tournament broadcast.',
+      'masters-golf',
+    ],
+    [
+      'Implemented confidence-scored sketch recognition used for live telestration on NBC Sunday Night Football.',
+      'sketch-recognition',
+    ],
   ],
   quantum: [
-    'Architected and built an interactive 3D web application with TypeScript, React, and Three.js; owned client requirements, application design, and implementation.',
-    'Automated 3D asset preparation with Blender, Python, and Node.js, including model validation, compression, and preview generation.',
-    'Optimized loading and rendering through code splitting, Web Workers, and graphics resource reuse; added automated coverage with Vitest and React Testing Library.',
-    'Built a Python/JavaScript interface for a Linux-based e-ink display, supporting image conversion, uploads, and scheduled playback.',
+    [
+      'Architected and built an interactive 3D web application with TypeScript, React, and Three.js; owned client requirements, application design, and implementation.',
+      'interactive-experiences',
+    ],
+    [
+      'Automated 3D asset preparation with Blender, Python, and Node.js, including model validation, compression, and preview generation.',
+      'custom-tools',
+    ],
+    [
+      'Optimized loading and rendering through code splitting, Web Workers, and graphics resource reuse; added automated coverage with Vitest and React Testing Library.',
+      'performance-quality',
+    ],
+    [
+      'Built a Python/JavaScript interface for a Linux-based e-ink display, supporting image conversion, uploads, and scheduled playback.',
+      'e-ink',
+    ],
   ],
 };
 ---
@@ -58,9 +102,19 @@ const resumeHighlights: Record<string, string[]> = {
           Get in touch ↗
         </a>
       </div>
+      <p class="plain-note">PDF last updated {profile.resumeUpdated}.</p>
     </header>
     <section class="resume-section">
-      <h2>Experience</h2>
+      <div class="resume-section-head">
+        <h2>Experience</h2>
+        <button type="button" class="visual-toggle" data-visual-toggle hidden>
+          Show all visuals
+        </button>
+      </div>
+      <p class="plain-note">
+        Much of this work is visual. Select “See it” beside a bullet to open an
+        interactive illustration of what was built.
+      </p>
       {experience.map((section) => (
         <article class="resume-role" style={`--accent:${section.accent}`}>
           <h3>
@@ -90,9 +144,41 @@ const resumeHighlights: Record<string, string[]> = {
             ))
           ) : (
             <ul>
-              {resumeHighlights[section.id]!.map((highlight) => (
-                <li>{highlight}</li>
-              ))}
+              {resumeHighlights[section.id]!.map(([highlight, ...ids]) => {
+                const projects = section.projects.filter((item) =>
+                  ids.includes(item.id),
+                );
+                const project = projects[0];
+                // Self-hosted clips only, so the résumé loads no third-party embeds.
+                const clips = projects.flatMap((item) =>
+                  (item.media ?? []).filter((clip) => !('postUrl' in clip)),
+                );
+                return (
+                  <li>
+                    {highlight}
+                    {project && (
+                      <details class="resume-visual">
+                        <summary>
+                          <span class="when-closed">See it</span>
+                          <span class="when-open">Hide</span>
+                        </summary>
+                        <div class="resume-visual-body">
+                          {clips.length > 0 && <BroadcastMedia clips={clips} />}
+                          {projects.map((item) => (
+                            <ProjectVisual project={item} />
+                          ))}
+                          <a
+                            class="text-link"
+                            href={`/work/${section.id}/#${project.id}`}
+                          >
+                            Read the full project →
+                          </a>
+                        </div>
+                      </details>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
           <a class="text-link" href={`/work/${section.id}/`}>
@@ -151,3 +237,95 @@ const resumeHighlights: Record<string, string[]> = {
     </section>
   </div>
 </Layout>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[data-visual-toggle]',
+  );
+  const visuals = [
+    ...document.querySelectorAll<HTMLDetailsElement>('.resume-visual'),
+  ];
+  if (toggle && visuals.length) {
+    const sync = () => {
+      toggle.textContent = visuals.every((visual) => visual.open)
+        ? 'Hide all visuals'
+        : 'Show all visuals';
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const open = !visuals.every((visual) => visual.open);
+      visuals.forEach((visual) => (visual.open = open));
+    });
+    visuals.forEach((visual) => visual.addEventListener('toggle', sync));
+  }
+</script>
+
+<style>
+  .resume-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  .visual-toggle,
+  .resume-visual summary {
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--accent, #86d7ee);
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: 2px 9px;
+    cursor: pointer;
+  }
+  .visual-toggle:hover,
+  .resume-visual summary:hover {
+    background: rgb(255 255 255 / 7%);
+  }
+  .visual-toggle:focus-visible,
+  .resume-visual summary:focus-visible {
+    outline: 2px solid #e9bb7d;
+    outline-offset: 3px;
+  }
+  .resume-visual {
+    display: inline;
+  }
+  .resume-visual summary {
+    display: inline-block;
+    margin-left: 8px;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .resume-visual summary::-webkit-details-marker {
+    display: none;
+  }
+  .resume-visual summary::after {
+    content: ' ▸';
+  }
+  .resume-visual[open] summary::after {
+    content: ' ▾';
+  }
+  .resume-visual[open] .when-closed,
+  .resume-visual:not([open]) .when-open {
+    display: none;
+  }
+  .resume-visual-body {
+    max-width: 560px;
+    margin: 14px 0 12px;
+    padding: 18px;
+    border: 1px solid #2c3138;
+    border-left: 2px solid var(--accent, #86d7ee);
+    background: #09090c;
+  }
+  .resume-visual-body .text-link {
+    display: inline-block;
+    margin-top: 14px;
+  }
+  @media print {
+    .visual-toggle,
+    .resume-visual {
+      display: none;
+    }
+  }
+</style>

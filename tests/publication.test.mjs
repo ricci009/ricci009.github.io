@@ -98,11 +98,13 @@ test('Markdown publishing renders articles and excludes drafts and future posts 
     'work',
     'work/smt',
     'work/quantum',
+    'work/go',
     'work/edag',
     'work/michigan',
     'work/rust',
     'about',
     'resume',
+    'highlights',
   ]) {
     const html = output(`${route}/index.html`);
     assert.match(html, /Main navigation/);
@@ -112,6 +114,8 @@ test('Markdown publishing renders articles and excludes drafts and future posts 
   assert.ok(!existsSync(join(root, 'dist/work/tinkering')));
   assert.match(output('work/quantum/index.html'), /E-ink|e-ink/);
   assert.match(output('work/rust/index.html'), /closed without merging/i);
+  assert.match(output('index.html'), /id="highlights"/);
+  assert.match(output('index.html'), /href="#highlights"/);
   // Check all generated internal destinations, including fragment identifiers.
   for (const file of readdirSync(join(root, 'dist'), {
     recursive: true,

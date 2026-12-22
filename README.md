@@ -13,16 +13,17 @@ Open `http://localhost:4321/`. All fonts, graphics, and runtime assets are serve
 
 ## Pages and content
 
-- `/` — the interactive desk. Select an object for an overview, then open its full story.
+- `/` — the interactive desk. Select an object for an overview, then open its full story. The same highlights as `/highlights/` follow below the desk (`/#highlights`).
+- `/highlights/` — the short, shareable version: Sports Emmy nomination credits, the main SMT work, and freelance platforms. No WebGL; this is the link to send people.
 - `/work/` — all experience, accessible without WebGL or JavaScript.
-- `/work/smt/`, `/work/quantum/`, `/work/edag/` — detailed project stories.
+- `/work/smt/`, `/work/quantum/`, `/work/go/`, `/work/edag/` — detailed project stories.
 - `/work/michigan/`, `/work/rust/` — education and contributions.
 - `/about/` — background, coaching, skills, languages, and contact links.
 - `/resume/` — readable résumé and the current PDF download.
 - `/journal/` — a purple 3D notebook on the desk. The cover opens and pages turn around the spine.
 - `/classic/` and `/explore/` redirect to the current site. Earlier page sources are retained in `.scratch/pixel-workbench/`.
 
-Edit professional content in `src/data/portfolio.ts`. The desk overview, full work pages, résumé page, and skill lists share this content. The contact details and profile links live in the same file. The PDF is `public/Riccardo_Salzmann_Resume.pdf`.
+Edit professional content in `src/data/portfolio.ts`. The desk overview, full work pages, résumé page, and skill lists share this content. The contact details and profile links live in the same file. The current PDF is the dated file that `profile.resume` points to (`public/Riccardo_Salzmann_Resume_2026-12-22.pdf`); the earlier `public/Riccardo_Salzmann_Resume.pdf` is kept.
 
 The desk uses pointer picking, orbit controls, bounded forward/backward movement, and accessible labeled buttons. The work index and project pages provide the same substantive information without requiring 3D. The scene renders on demand. Reduced-motion preferences remove camera interpolation and journal transitions.
 

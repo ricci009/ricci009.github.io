@@ -1,0 +1,23 @@
+---
+import type { WorkProject } from '../data/portfolio';
+import SmtProjectVisual from './SmtProjectVisual.astro';
+import SoccerHeatmap from './SoccerHeatmap.astro';
+import NascarTelemetry from './NascarTelemetry.astro';
+import SketchRecognition from './SketchRecognition.astro';
+import QuantumProjectVisual from './QuantumProjectVisual.astro';
+interface Props {
+  project: WorkProject;
+}
+const { project } = Astro.props;
+---
+
+{project.quantumVisual && <QuantumProjectVisual kind={project.quantumVisual} />}
+{project.visual === 'soccer' ? (
+  <SoccerHeatmap />
+) : project.visual === 'telemetry' ? (
+  <NascarTelemetry />
+) : project.visual === 'sketch' ? (
+  <SketchRecognition />
+) : (
+  project.visual && <SmtProjectVisual kind={project.visual} />
+)}

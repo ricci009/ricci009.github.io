@@ -62,7 +62,9 @@ export const profile = {
   email: 'salzmanr@umich.edu',
   linkedin: 'https://www.linkedin.com/in/riccardo-salzmann/',
   github: 'https://github.com/ricci009',
-  resume: '/Riccardo_Salzmann_Resume.pdf',
+  // Dated so the newest version is obvious; earlier PDFs stay in public/.
+  resume: '/Riccardo_Salzmann_Resume_2026-12-22.pdf',
+  resumeUpdated: 'December 22, 2026',
 };
 export const work: WorkSection[] = [
   {
@@ -70,7 +72,7 @@ export const work: WorkSection[] = [
     name: 'SMT',
     organization: 'SportsMEDIA Technology',
     category: 'Full-time',
-    role: 'Software Engineer I',
+    role: 'Software Engineer',
     dates: 'March 2025 — Present',
     location: 'Durham, North Carolina',
     accent: '#86d7ee',
@@ -108,6 +110,91 @@ export const work: WorkSection[] = [
           {
             title: 'Independent data packages, one live graphic',
             body: 'Built the application from API queries through parsing and rendering. Multiple threads receive independent packages concurrently, while separate API handlers distribute the incoming work. The application renders both the flight trail and the kick result.',
+          },
+        ],
+      },
+      {
+        id: 'broadcast-features',
+        title: 'NFL Prime Vision: graphics that follow the play',
+        summary:
+          'Contributed on-field graphics to Amazon’s Thursday Night Football coverage.',
+        contributionLabel: 'My contribution',
+        media: [
+          {
+            title: 'QB Vision',
+            postUrl: 'https://x.com/NFLonPrime/status/2121062112873115731',
+            author: 'NFL on Prime Video',
+            description:
+              'As the quarterback looks from one receiver to the next, the cone shows where he’s looking. I worked on the graphic that projects that cone onto the field.',
+          },
+          {
+            src: '/media/smt/nfl-prime-vision.mp4',
+            poster: '/media/smt/nfl-prime-vision.webp',
+            title: 'NFL Prime Vision',
+            description:
+              'Player markers and field graphics in Amazon’s NFL Prime Vision coverage.',
+          },
+          {
+            src: '/media/smt/pocket-health.mp4',
+            poster: '/media/smt/pocket-health.webp',
+            title: 'Pocket Health',
+            description:
+              'Pocket Health responds to the quarterback’s position and the developing play.',
+          },
+        ],
+        challenge:
+          'Translate client requests into camera-aware graphics while the broadcast schedule keeps moving.',
+        approach:
+          'Helped develop NFL Prime Vision through fourth-down field graphics, Pocket Health, KickerID, and QB Vision. The work combines client design feedback with live data, camera orientation, and world-space geometry.',
+        outcome:
+          'Fourth-down graphics and Pocket Health aired during Amazon Thursday Night Football. Modular rendering also made related features easier to add.',
+        tags: ['OpenGL', 'Broadcast systems', 'Client delivery', 'Debugging'],
+        details: [
+          {
+            title: 'Pocket Health: from concept to Thursday Night Football',
+            body: 'Iterated on visual designs with the customer, translating feedback into an on-field graphic. The feature combines the line of scrimmage, quarterback orientation, and incoming data to control its orbs. It aired during Amazon Thursday Night Football.',
+          },
+          {
+            title: 'NFL: graphics that follow the field',
+            body: 'For Amazon Thursday Night Football, the fourth-down feature accounts for direction of play and sky-camera orientation. XML-configured textures and tessellation let the line follow the field’s crown and made related features such as KickerID easier to add. QB Vision converts two screen coordinates into a world-space cone through ray casting at quarterback height.',
+          },
+        ],
+      },
+      {
+        id: 'nba-prime-vision',
+        title: 'NBA Prime Vision: bringing data onto the court',
+        summary:
+          'Client art, camera-facing graphics, and the pipeline that keeps them connected.',
+        contributionLabel: 'My contribution',
+        media: [
+          {
+            src: '/media/smt/nba-prime-vision.mp4',
+            poster: '/media/smt/nba-prime-vision.webp',
+            title: 'NBA Prime Vision',
+            description:
+              'The Prime Vision basketball presentation, with player and court graphics.',
+          },
+        ],
+        challenge:
+          'Keep court graphics readable and correctly oriented as the camera and game state change.',
+        approach:
+          'Built the Prime Vision client art set, composite textures for camera-facing 3D nameplates, and on-court shot clocks driven by scoreboard data. Helped develop the broadcast presentation and configure the pipeline for animated features.',
+        outcome:
+          'The art set was used in Amazon Prime Vision basketball broadcasts. Related client-profile work also supported NBC NBA.',
+        tags: [
+          'OpenGL',
+          '3D nameplates',
+          'Scoreboard data',
+          'Broadcast pipeline',
+        ],
+        details: [
+          {
+            title: 'Art that knows where the camera is',
+            body: 'Turned textures into composites that could be positioned and oriented in 3D. Nameplates face the camera, while on-court graphics receive live scoreboard state. Also fixed whole-integer comparisons in the shot-clock logic.',
+          },
+          {
+            title: 'Carrying camera identity through the picture',
+            body: 'Configured animated-feature pipelines and used midstream encoding to carry camera identity and timecode in the least significant bits of video pixels when VANC metadata was unavailable.',
           },
         ],
       },
@@ -256,91 +343,6 @@ export const work: WorkSection[] = [
         ],
       },
       {
-        id: 'broadcast-features',
-        title: 'NFL Prime Vision: graphics that follow the play',
-        summary:
-          'Contributed on-field graphics to Amazon’s Thursday Night Football coverage.',
-        contributionLabel: 'My contribution',
-        media: [
-          {
-            title: 'QB Vision',
-            postUrl: 'https://x.com/NFLonPrime/status/2121062112873115731',
-            author: 'NFL on Prime Video',
-            description:
-              'As the quarterback looks from one receiver to the next, the cone shows where he’s looking. I worked on the graphic that projects that cone onto the field.',
-          },
-          {
-            src: '/media/smt/nfl-prime-vision.mp4',
-            poster: '/media/smt/nfl-prime-vision.webp',
-            title: 'NFL Prime Vision',
-            description:
-              'Player markers and field graphics in Amazon’s NFL Prime Vision coverage.',
-          },
-          {
-            src: '/media/smt/pocket-health.mp4',
-            poster: '/media/smt/pocket-health.webp',
-            title: 'Pocket Health',
-            description:
-              'Pocket Health responds to the quarterback’s position and the developing play.',
-          },
-        ],
-        challenge:
-          'Translate client requests into camera-aware graphics while the broadcast schedule keeps moving.',
-        approach:
-          'Helped develop NFL Prime Vision through fourth-down field graphics, Pocket Health, KickerID, and QB Vision. The work combines client design feedback with live data, camera orientation, and world-space geometry.',
-        outcome:
-          'Fourth-down graphics and Pocket Health aired during Amazon Thursday Night Football. Modular rendering also made related features easier to add.',
-        tags: ['OpenGL', 'Broadcast systems', 'Client delivery', 'Debugging'],
-        details: [
-          {
-            title: 'Pocket Health: from concept to Thursday Night Football',
-            body: 'Iterated on visual designs with the customer, translating feedback into an on-field graphic. The feature combines the line of scrimmage, quarterback orientation, and incoming data to control its orbs. It aired during Amazon Thursday Night Football.',
-          },
-          {
-            title: 'NFL: graphics that follow the field',
-            body: 'For Amazon Thursday Night Football, the fourth-down feature accounts for direction of play and sky-camera orientation. XML-configured textures and tessellation let the line follow the field’s crown and made related features such as KickerID easier to add. QB Vision converts two screen coordinates into a world-space cone through ray casting at quarterback height.',
-          },
-        ],
-      },
-      {
-        id: 'nba-prime-vision',
-        title: 'NBA Prime Vision: bringing data onto the court',
-        summary:
-          'Client art, camera-facing graphics, and the pipeline that keeps them connected.',
-        contributionLabel: 'My contribution',
-        media: [
-          {
-            src: '/media/smt/nba-prime-vision.mp4',
-            poster: '/media/smt/nba-prime-vision.webp',
-            title: 'NBA Prime Vision',
-            description:
-              'The Prime Vision basketball presentation, with player and court graphics.',
-          },
-        ],
-        challenge:
-          'Keep court graphics readable and correctly oriented as the camera and game state change.',
-        approach:
-          'Built the Prime Vision client art set, composite textures for camera-facing 3D nameplates, and on-court shot clocks driven by scoreboard data. Helped develop the broadcast presentation and configure the pipeline for animated features.',
-        outcome:
-          'The art set was used in Amazon Prime Vision basketball broadcasts. Related client-profile work also supported NBC NBA.',
-        tags: [
-          'OpenGL',
-          '3D nameplates',
-          'Scoreboard data',
-          'Broadcast pipeline',
-        ],
-        details: [
-          {
-            title: 'Art that knows where the camera is',
-            body: 'Turned textures into composites that could be positioned and oriented in 3D. Nameplates face the camera, while on-court graphics receive live scoreboard state. Also fixed whole-integer comparisons in the shot-clock logic.',
-          },
-          {
-            title: 'Carrying camera identity through the picture',
-            body: 'Configured animated-feature pipelines and used midstream encoding to carry camera identity and timecode in the least significant bits of video pixels when VANC metadata was unavailable.',
-          },
-        ],
-      },
-      {
         id: 'soccer-heatmaps',
         visual: 'soccer',
         title: 'Soccer: showing where the game happens',
@@ -433,18 +435,24 @@ export const work: WorkSection[] = [
     accent: '#dea28a',
     heading: 'Ideas made interactive.',
     intro:
-      'I architected and built an interactive 3D web application from scratch with TypeScript and React, owning client requirements, application design, and implementation. My freelance work also includes graphics tooling, automation, and Linux-based display integration.',
+      'I architected and built Q Homes from scratch with TypeScript and React: the platform the builder uses to market and sell its homes. Buyers explore its developments on a map, see which lots are available, walk interactive 3D model communities, and open a 3D showroom for each home. I owned client requirements, application design, and implementation.',
     skills: ['TypeScript', 'React', 'Three.js', 'Python', 'Blender', 'Linux'],
-    highlights: [],
+    highlights: [
+      { value: '89%', label: 'Less entry JavaScript (2,851 kB → 315 kB)' },
+      { value: '97%', label: 'Smaller browse-page image payload' },
+      { value: '60+', label: 'Automated test files' },
+    ],
     projects: [
       {
         id: 'interactive-experiences',
         quantumVisual: 'journey',
-        title: 'Spaces you can explore',
-        summary: 'Browser-based 3D rendering, maps, and navigation.',
-        challenge: 'Make complex spaces easier to understand.',
+        title: 'Q Homes: homes you can explore',
+        summary:
+          'The platform the builder uses to market and sell homes, from the regional map to a single lot.',
+        challenge:
+          'Help buyers understand developments, available lots, and individual homes before they visit.',
         approach:
-          'Built a TypeScript and React application with Three.js and React Three Fiber for interactive 3D scenes. Implemented camera controls, object selection, and navigation between views, keeping application state consistent as users explore.',
+          'Built Q Homes in TypeScript and React, with Three.js and React Three Fiber for the 3D scenes: a map of the builder’s developments, lot maps colored by availability, interactive 3D model communities, and a 3D showroom and listing page for each home, alongside pricing comparison and a guided tour. Implemented camera controls, object selection, and navigation between views, keeping application state consistent as users explore.',
         outcome:
           'Integrated 3D geometry with MapLibre maps, handling coordinate conversion, model scale, and orientation. Connected visual interactions to interface panels and navigable application routes.',
         tags: ['TypeScript / React', 'Three.js', 'MapLibre'],
@@ -458,7 +466,7 @@ export const work: WorkSection[] = [
         approach:
           'Automated Blender processing with Python and Node.js to prepare 3D models and preview images for the web. Added asset validation and compression to make exports more consistent and reduce repetitive preparation work.',
         outcome:
-          'Built custom SVG charts with pointer and keyboard interaction, and integrated streaming AI responses with validated application actions. These tools combine data processing with interfaces people can inspect and control.',
+          'Built custom SVG charts with pointer and keyboard interaction, and integrated streaming AI responses with validated application actions for the AI concierge, which answers only from approved material. These tools combine data processing with interfaces people can inspect and control.',
         tags: ['Python / Node.js', 'Blender', 'SVG', 'API integration'],
       },
       {
@@ -470,7 +478,7 @@ export const work: WorkSection[] = [
         approach:
           'Used code splitting and lazy loading to defer expensive views, moved CPU-heavy scene preparation into Web Workers, and reduced repeated rendering work through instancing and shared graphics resources.',
         outcome:
-          'Added Vitest and React Testing Library coverage for navigation, loading states, resource cleanup, and interactive data. Tested return paths and asynchronous behavior so changes to one view would not break another.',
+          'Cut entry JavaScript from 2,851 kB to 315 kB (about 89%) and the browse page’s image payload by 97%. The application has 60+ test files, including Vitest and React Testing Library coverage for navigation, loading states, resource cleanup, and interactive data. Tested return paths and asynchronous behavior so changes to one view would not break another.',
         tags: ['Web Workers', 'WebGL', 'Vitest', 'React Testing Library'],
       },
       {
@@ -484,6 +492,133 @@ export const work: WorkSection[] = [
         outcome:
           'Integrated device communication and scheduled playback, allowing saved sequences to run independently of the browser. The work combined web development, image processing, and Linux integration.',
         tags: ['Python', 'JavaScript', 'Linux', 'Image processing'],
+      },
+    ],
+  },
+  {
+    id: 'go',
+    name: 'GO',
+    organization: 'Goswick Organization',
+    category: 'Freelance',
+    role: 'Freelance Software Engineer',
+    dates: 'October 2026 — Present',
+    location: 'Remote',
+    accent: '#c6e26a',
+    heading: 'Tools built for the team that uses them.',
+    intro:
+      'As a freelancer for Goswick Organization (GO), I designed and built its lead-management CRM, ship the goswick.org website with my own release tooling, and built the staging portal where the client approves changes before they go live.',
+    skills: [
+      'PHP',
+      'SQLite',
+      'JavaScript',
+      'Playwright',
+      'Python',
+      'MCP / OAuth 2.1',
+    ],
+    highlights: [
+      { value: '30+ releases', label: 'goswick.org, October–November 2026' },
+      { value: 'Passkey-only', label: 'CRM sign-in, verified in PHP' },
+      { value: '12,625 homes', label: 'In the marketplace explorer snapshot' },
+    ],
+    projects: [
+      {
+        id: 'go-leads-crm',
+        title: 'GO Leads: every inquiry in one place',
+        summary: 'An iPad-first CRM in PHP 8.3 and SQLite, built from scratch.',
+        challenge:
+          'Inquiries arrived through the website contact form, map registrations, community surveys, and marketplace tour requests, each in a different place.',
+        approach:
+          'Designed and built an iPad-first CRM in PHP 8.3 and SQLite with a vanilla JavaScript front end. Importers pull from every source every 10 minutes and deduplicate by source. Each person moves through one pipeline: New, Contacted, Talking, Working together, and Closed, with reminders, a timeline, and a next step along the way.',
+        outcome:
+          'Installed in production in December 2026, covered by PHP unit tests and Playwright tests.',
+        tags: ['PHP 8.3', 'SQLite', 'Vanilla JavaScript', 'Passkeys'],
+        details: [
+          {
+            title: 'Screens for the way the team works',
+            body: 'The CRM has Today, Everyone, Person, Add person, Calendar, Interest, and Settings screens. A morning email digest goes out once a day and never includes notes or message text. CSV export escapes formulas, so exported cells are not run as spreadsheet formulas.',
+          },
+          {
+            title: 'Passkeys without a WebAuthn library',
+            body: 'Sign-in is passkey / Face ID only. I verify passkeys in PHP with OpenSSL rather than a WebAuthn library, with admin and member roles. Playwright drives a virtual passkey and runs WebKit at 7 screen sizes.',
+          },
+          {
+            title: 'AI answers without private data',
+            body: 'A read-only MCP connector behind an OAuth 2.1 (PKCE) server lets the team’s AI assistants answer questions about the pipeline without ever seeing email addresses, phone numbers, or notes.',
+          },
+        ],
+      },
+      {
+        id: 'goswick-website',
+        title: 'goswick.org, release by release',
+        summary:
+          'The client’s public website: 66 pages in the sitemap, shipped through release tooling I built.',
+        challenge:
+          'Keep a growing website changing quickly without breaking what is already live.',
+        approach:
+          'Took the site through more than 30 numbered releases between October and November 2026, then moved it to Git-based deploys. Built a Python release builder that produces upload packages with file manifests and SHA-256 checksums, a validator, and a GitHub Actions build.',
+        outcome:
+          'The Git deploy script backs up before it changes anything and never deletes. 40+ automated test files guard the site and its services.',
+        tags: ['Python', 'SHA-256 manifests', 'GitHub Actions', 'Git deploys'],
+        details: [
+          {
+            title: 'Related sites',
+            body: 'Also packaged and launched xsite.world and telosclub.com as static sites, with content supplied by the client.',
+          },
+        ],
+        link: { label: 'Visit goswick.org', href: 'https://goswick.org/' },
+      },
+      {
+        id: 'staging-portal',
+        title: 'Review before it goes live',
+        summary: 'A staging portal where the client approves each revision.',
+        challenge:
+          'Give the client a clear way to see and approve changes before visitors do.',
+        approach:
+          'Built a staging review portal where the client reviews and approves revisions before they go live, with a publisher and rollback.',
+        outcome: 'Live since November 2026.',
+        tags: ['Staging', 'Release workflow', 'Rollback'],
+      },
+      {
+        id: 'news-insights',
+        title: 'News & Insights, with a person in the loop',
+        summary: 'A news page where every story passes a review queue.',
+        challenge:
+          'Keep a news page current without letting anything appear unreviewed.',
+        approach:
+          'Built a curated page of Texas growth news and its review queue in PHP and SQLite. An MCP connector lets an AI assistant suggest stories, and a person approves each one before it appears.',
+        outcome: 'Live on goswick.org.',
+        tags: ['MCP', 'Review queue', 'Editorial workflow'],
+        link: {
+          label: 'Read News & Insights',
+          href: 'https://goswick.org/news-insights/',
+        },
+      },
+      {
+        id: 'x-mls-marketplace',
+        contributionLabel: 'My contribution',
+        title: 'X MLS: a marketplace on the existing host',
+        summary:
+          'Integration, hardening, and QA for a partner-built new-home marketplace.',
+        challenge:
+          'The new-home marketplace was designed as a Cloudflare Worker, with its data and design supplied by the client’s partner.',
+        approach:
+          'Adapted it from the Cloudflare Worker design to PHP on the existing host, then hardened it and ran QA.',
+        outcome:
+          'The explorer covers 12,625 homes from a historical snapshot (not live availability), and its tour requests feed the CRM.',
+        tags: ['PHP', 'Integration', 'Hardening', 'QA'],
+      },
+      {
+        id: 'brand-film',
+        title: '“What’s next, next?”: a film rendered in code',
+        summary:
+          'A 1:57, 1920×1080 brand film with an original synthesized score.',
+        challenge:
+          'Produce a brand film and its score in a way that renders the same result every time.',
+        approach:
+          'Rendered the film entirely in code with canvas, Web Audio, and WebCodecs, including the synthesized score. Rendering is deterministic, so re-running it produces the same film.',
+        outcome: 'Live at goswick.org/film/.',
+        tags: ['Canvas', 'Web Audio', 'WebCodecs', 'Deterministic rendering'],
+        link: { label: 'Watch the film', href: 'https://goswick.org/film/' },
       },
     ],
   },
@@ -801,10 +936,85 @@ export const deskOrder = [
   'smt',
   'edag',
   'quantum',
+  'go',
   'michigan',
   'notes',
   'rust',
 ];
+/** Two-digit labels for desk objects and work cards: 01, 02 … 10. */
+export const ordinal = (index: number) => String(index + 1).padStart(2, '0');
+export const awardEvent = '47th Annual Sports Emmy Awards';
+export const awardNominations = [
+  {
+    production: 'Prime Insights',
+    network: 'Prime Video · Amazon MGM Studios',
+    category: 'Outstanding Digital Innovation: Sports',
+    name: 'Riccardo Salzmann',
+    role: 'Software Engineer',
+    page: 62,
+  },
+  {
+    production: 'Super Bowl LX',
+    network: 'NBC · Peacock',
+    category: 'Outstanding Technical Team: Sports Event',
+    name: 'Ricci Salzmann',
+    role: 'Support Engineer',
+    page: 72,
+  },
+];
+/** The short showcase on the homepage and /highlights/. Each line links to its project story. */
+export const highlightReel = {
+  smt: [
+    {
+      project: 'kick-trajectories',
+      text: 'Kick trajectory graphics used live in NBC’s Super Bowl LX broadcast.',
+    },
+    {
+      project: 'sketch-recognition',
+      text: 'Telestration shape recognition used on NBC Sunday Night Football.',
+    },
+    {
+      project: 'masters-golf',
+      text: 'Putting rings and distance overlays aired during the Masters on Golf Channel.',
+    },
+    {
+      project: 'broadcast-features',
+      text: 'Amazon Prime Vision features for Thursday Night Football and the NBA.',
+    },
+    {
+      project: 'nascar-telemetry',
+      text: 'A telemetry tool that analyzed 6M+ NASCAR records.',
+    },
+    {
+      project: 'line-library',
+      text: 'A line-rendering library used by 6+ broadcast applications.',
+    },
+  ],
+  freelance: [
+    {
+      section: 'quantum',
+      text: 'Built Q Homes from scratch: the platform a home builder uses to market and sell its homes, from lot-availability maps to 3D showrooms and an AI concierge.',
+    },
+    {
+      section: 'go',
+      text: 'Built GO’s lead-management CRM, and run its website releases, staging, and deploy tooling.',
+    },
+  ],
+  foundation: [
+    {
+      section: 'michigan',
+      text: 'B.S. in Computer Science, University of Michigan (December 2024)',
+    },
+    {
+      section: 'edag',
+      text: 'EDAG internships and co-op in the US and Germany',
+    },
+    {
+      section: 'rust',
+      text: 'Merged Rust standard-library contribution',
+    },
+  ],
+};
 export const skills = [
   {
     name: 'Languages',
@@ -815,6 +1025,7 @@ export const skills = [
       'Python',
       'TypeScript',
       'JavaScript',
+      'PHP',
       'SQL',
       'QML',
     ],
@@ -833,6 +1044,8 @@ export const skills = [
       'CMake',
       'Git',
       'SVN',
+      'SQLite',
+      'Playwright',
       'Codex',
       'Claude Code',
     ],

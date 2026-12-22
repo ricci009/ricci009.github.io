@@ -1,11 +1,7 @@
 ---
 import type { WorkProject } from '../data/portfolio';
-import SmtProjectVisual from './SmtProjectVisual.astro';
 import BroadcastMedia from './BroadcastMedia.astro';
-import SoccerHeatmap from './SoccerHeatmap.astro';
-import NascarTelemetry from './NascarTelemetry.astro';
-import SketchRecognition from './SketchRecognition.astro';
-import QuantumProjectVisual from './QuantumProjectVisual.astro';
+import ProjectVisual from './ProjectVisual.astro';
 interface Props {
   project: WorkProject;
   nested?: boolean;
@@ -96,19 +92,8 @@ const illustrated =
     </div>
     {(project.visual || project.media || project.quantumVisual) && (
       <div class="story-visual">
-        {project.quantumVisual && (
-          <QuantumProjectVisual kind={project.quantumVisual} />
-        )}
         {project.media && <BroadcastMedia clips={project.media} />}
-        {project.visual === 'soccer' ? (
-          <SoccerHeatmap />
-        ) : project.visual === 'telemetry' ? (
-          <NascarTelemetry />
-        ) : project.visual === 'sketch' ? (
-          <SketchRecognition />
-        ) : (
-          project.visual && <SmtProjectVisual kind={project.visual} />
-        )}
+        <ProjectVisual project={project} />
       </div>
     )}
   </div>

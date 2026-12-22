@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/PortfolioLayout.astro';
-import { work } from '../../data/portfolio';
+import { work, ordinal } from '../../data/portfolio';
 ---
 
 <Layout
@@ -32,7 +32,7 @@ import { work } from '../../data/portfolio';
         >
           <div class="card-top">
             <span>
-              0{i + 1} / {section.category}
+              {ordinal(i)} / {section.category}
             </span>
             <span>↗</span>
           </div>

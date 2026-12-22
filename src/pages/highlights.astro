@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/PortfolioLayout.astro';
+import Highlights from '../components/Highlights.astro';
+import { profile } from '../data/portfolio';
+---
+
+<Layout
+  title="Highlights — Riccardo Salzmann"
+  description="Riccardo Salzmann in under a minute: two 2026 Sports Emmy nomination credits, real-time graphics for live sports broadcasts at SMT, and in-house platforms built as a freelancer."
+>
+  <div class="content-shell">
+    <header class="content-header">
+      <p class="kicker">Highlights / the short version</p>
+      <h1>
+        Riccardo Salzmann<span>, in under a minute.</span>
+      </h1>
+      <p class="lede">
+        Software engineer at SMT building real-time graphics for live sports
+        broadcasts, and a freelance builder of in-house platforms.
+      </p>
+      <div class="action-row">
+        <a class="site-button" href="/resume/">
+          View résumé →
+        </a>
+        <a class="site-button secondary" href="/">
+          Explore the 3D desk →
+        </a>
+        <a class="site-button secondary" href={`mailto:${profile.email}`}>
+          Email me ↗
+        </a>
+      </div>
+    </header>
+    <Highlights standalone />
+  </div>
+</Layout>
