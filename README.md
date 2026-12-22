@@ -31,6 +31,10 @@ The journal uses the same shape-aware ASCII renderer as the desk. Readable HTML 
 
 Selecting the notebook moves the desk camera toward it before opening the journal. Back to desk closes the cover, then returns to the previous desk camera pose. A short-lived canvas frame in session storage bridges route loading; storage failure falls back to ordinary navigation. Reduced motion skips the camera travel. Paper and text share hinge transforms, and page changes commit only when the turning sheet lands. `tests/journal-motion.test.mjs` drives the actual scene with a deterministic clock to check opening, closing, both turn directions, and reduced motion.
 
+## Interactive project models
+
+Six SMT project stories (kick trajectories, camera fingerprints, player synchronization, the line library, the Masters green, and sketch recognition) have an interactive canvas model in `src/scripts/labs/`, styled by `src/styles/labs.css`. Each is loaded on demand by `src/scripts/labs/index.ts` and replaces the static SVG in `SmtProjectVisual.astro` or `SketchRecognition.astro`, which remains as the fallback without JavaScript. The same models appear behind the “See it” buttons on `/resume/`. They are simplified models written for the site, not broadcast code or measured data, and each says so in its caption.
+
 ## Writing journal entries
 
 No posts have been authored or published on the user's behalf. The ordinary development and production views show the empty notebook until a real post is published. The private scaffold `src/content/journal/first-field-note.md` remains a draft.

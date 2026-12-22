@@ -1,4 +1,5 @@
 ---
+import '../styles/labs.css';
 type Point = [number, number];
 interface Example {
   id: string;
@@ -56,7 +57,9 @@ const examples: Example[] = [
 ---
 
 <figure class="sketch" data-sketch-recognition>
-  <div class="figure-label"><span>STROKE BEAUTIFICATION</span><span>ILLUSTRATIVE EXAMPLES</span></div>
+  <div class="figure-label"><span>STROKE BEAUTIFICATION</span><span data-lab-badge>ILLUSTRATIVE EXAMPLES</span></div>
+  <div class="lab" data-lab="sketch"></div>
+  <div data-lab-fallback>
   <div class="shape-controls" role="group" aria-label="Stroke shape" data-sketch-controls hidden>
     {examples.map((example, index) => (
       <button type="button" data-shape={example.id} aria-pressed={index === 0}>{example.label}</button>
@@ -98,7 +101,8 @@ const examples: Example[] = [
     <span><i class="bend-key"></i>Curvature change</span>
   </div>
   <label class="feature-toggle" data-sketch-controls hidden><input type="checkbox" checked /> Highlight features</label>
-  <figcaption>Illustrations of stroke analysis and cleanup, not a live recognition engine.</figcaption>
+  </div>
+  <figcaption><span data-lab-caption></span><small data-lab-note>Illustrations of stroke analysis and cleanup, not a live recognition engine.</small></figcaption>
 </figure>
 
 <script>
@@ -116,6 +120,7 @@ const examples: Example[] = [
       figure.classList.toggle('hide-features', !(event.currentTarget as HTMLInputElement).checked);
     });
   });
+  import '../scripts/labs/index';
 </script>
 
 <style>
@@ -150,5 +155,8 @@ const examples: Example[] = [
   .bend-key { background: #c3a6ed; transform: rotate(45deg); }
   .feature-toggle { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #b4c7ce; min-height: 40px; margin-top: 6px; cursor: pointer; }
   input { accent-color: #b9dbe1; }
-  figcaption { font-size: 10px; line-height: 1.7; color: #8c969e; margin-top: 8px; }
+  figcaption { font-size: 10px; line-height: 1.7; color: #8c969e; margin-top: 10px; }
+  figcaption span { display: block; font-size: 11px; line-height: 1.8; color: #a6bac2; }
+  figcaption span:empty { display: none; }
+  figcaption small { display: block; font-size: 10px; margin-top: 8px; }
 </style>
