@@ -83,3 +83,7 @@ The GitHub Pages workflow in `.github/workflows/deploy.yml` builds, tests, and d
 For a local production build in PowerShell, set `$env:SITE_URL = 'https://ricci009.github.io'` then run `npm run build`. Local builds without the variable omit domain-specific metadata and the sitemap.
 
 Scratch files and local review artifacts are excluded from Git. Journal drafts are excluded from the deployed website, but any draft committed to this public repository is readable in its source code. Keep confidential or unpublished writing outside the repository until ready to share.
+
+## License
+
+The source code of this site is released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). The license applies to the source code only. It does not cover third-party material in this repository, including the broadcast clips and stills under `public/media/`, the Sports Emmy nominees PDF, and company names and logos, which remain the property of their respective owners. The résumé PDFs and written content are © Riccardo Salzmann, all rights reserved.
